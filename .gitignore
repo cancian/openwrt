@@ -35,3 +35,10 @@ git-src
 .cproject
 .ccache
 .vscode*
+
+# BlackArmor NAS440 overlay (keep files/ and the optional patch trackable)
+!/files/
+!/files/**
+!/ahci-6121-irq-order.patch
+
+/.blackarmor-dts.sha256

@@ -1,0 +1,13 @@
+#!/bin/sh
+# First boot: make sure the LAN interface stays a DHCP client (a NAS, not a router).
+uci set network.lan.proto='dhcp'
+uci -q delete network.lan.ipaddr
+uci -q delete network.lan.netmask
+uci -q delete network.lan.gateway
+uci -q delete network.lan.dns
+uci set dhcp.lan.ignore='1'
+uci set dhcp.lan.ra='disabled'
+uci set dhcp.lan.dhcpv6='disabled'
+uci commit network
+uci commit dhcp
+exit 0

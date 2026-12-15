@@ -1,0 +1,14 @@
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+	option ula_prefix 'fd00:dead:beef::/48'
+
+# NAS ports: eth0 = first GbE port; the box is a DHCP client, not a router.
+config interface 'lan'
+	option device 'eth0'
+	option proto 'dhcp'
+	option hostname 'BLACKARMOR'

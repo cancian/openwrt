@@ -1,0 +1,17 @@
+#!/bin/sh /etc/rc.common
+# BlackArmor NAS440: put idle SATA disks into standby after 10 minutes.
+# The USB root stick is skipped (checked through sysfs), so it is never spun down.
+START=99
+
+start() {
+	(
+		sleep 5
+		for d in /dev/sd?; do
+			[ -b "$d" ] || continue
+			case "$(readlink -f /sys/block/$(basename "$d"))" in
+				*usb*) continue ;;
+			esac
+			hdparm -S 120 "$d" >/dev/null 2>&1
+		done
+	) &
+}
